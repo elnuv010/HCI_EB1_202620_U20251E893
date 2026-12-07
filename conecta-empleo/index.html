@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#ofertas" class="brand" data-route="ofertas">Conecta Empleo</a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#ofertas" class="nav-link active" data-route="ofertas">Ofertas</a>
+        <a href="#ruta" class="nav-link" data-route="ruta">Ruta de habilidades</a>
+        <a href="#postulaciones" class="nav-link" data-route="postulaciones">Postulaciones</a>
+        <a href="#perfil" class="nav-link" data-route="perfil">Perfil</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section id="view-ofertas" class="view active" aria-labelledby="title-ofertas">
+      <div class="view-header split-header">
+        <div>
+          <h1 id="title-ofertas">Explorar sectores</h1>
+          <p class="subtitle">Descubre en qué otros rubros encajan tus habilidades actuales.</p>
+        </div>
+        <button type="button" id="btn-comparar-ofertas" class="btn btn-accent btn-wide">Comparar ofertas</button>
+      </div>
+
+      <div class="layout-two-col">
+        <aside class="sidebar">
+          <div class="panel">
+            <h2>Tus habilidades</h2>
+            <div id="skills-tags" class="tags-container"></div>
+            <div id="add-skill-form" class="inline-add hidden">
+              <input type="text" id="new-skill-input" placeholder="Ej. Análisis de datos" aria-label="Nueva habilidad">
+              <button type="button" id="confirm-add-skill" class="btn btn-secondary btn-sm">Añadir</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>Ajustar criterios</h2>
+            <p class="panel-desc">Cambia lo que usamos para recomendar.</p>
+            <div class="form-stack">
+              <label class="sr-only" for="input-sueldo">Sueldo mínimo</label>
+              <input type="text" id="input-sueldo" value="Sueldo mínimo: S/ 3,000">
+              <label class="sr-only" for="input-modalidad">Modalidad</label>
+              <input type="text" id="input-modalidad" value="Modalidad: Presencial o híbrido">
+              <button type="button" id="btn-restablecer" class="link-btn">Restablecer criterios</button>
+            </div>
+          </div>
+        </aside>
+
+        <div class="content-area">
+          <div class="section-bar">
+            <h2>Sectores compatibles</h2>
+            <span class="ai-pill">Estimación sugerida por IA</span>
+          </div>
+
+          <div id="sectors-list" class="cards-stack"></div>
+        </div>
+      </div>
+
+      <div id="compare-drawer" class="panel compare-panel hidden">
+        <div class="compare-header">
+          <h2>Comparador de ofertas seleccionadas</h2>
+          <button type="button" id="close-compare" class="btn btn-outline btn-sm">Cerrar</button>
+        </div>
+        <div id="compare-content"></div>
+      </div>
+
+      <div id="sector-offers-modal" class="panel offers-panel hidden">
+        <div class="compare-header">
+          <h2 id="sector-offers-title">Ofertas del sector</h2>
+          <button type="button" id="close-sector-offers" class="btn btn-outline btn-sm">Cerrar</button>
+        </div>
+        <div id="sector-offers-list" class="offers-grid"></div>
+      </div>
+    </section>
+
+    <section id="view-ruta" class="view" aria-labelledby="title-ruta">
+      <div class="view-header">
+        <h1 id="title-ruta">Mi ruta de habilidades</h1>
+        <p class="subtitle">Cursos y certificaciones para mejorar tu perfil. Tú decides cuáles agregar.</p>
+        <div class="ai-context-row">
+          <span class="ai-pill">Sugerido por IA</span>
+          <span class="ai-context-text" id="ruta-context-text">Según tu carrera y las 8 ofertas que guardaste</span>
+        </div>
+      </div>
+
+      <div id="courses-grid" class="cards-three-col"></div>
+
+      <div class="panel search-panel">
+        <h2>¿Prefieres buscar por tu cuenta?</h2>
+        <form id="manual-course-form" class="search-row">
+          <input type="text" id="manual-course-input" placeholder="Buscar cursos o certificaciones" aria-label="Buscar cursos o certificaciones">
+          <button type="submit" class="btn btn-outline">Buscar manualmente</button>
+        </form>
+        <div id="manual-search-feedback" class="feedback-line hidden"></div>
+      </div>
+    </section>
+
+    <section id="view-postulaciones" class="view" aria-labelledby="title-postulaciones">
+      <div class="view-header split-header">
+        <div>
+          <h1 id="title-postulaciones">Mis postulaciones y alertas</h1>
+          <p class="subtitle">Revisa el estado en tiempo real de tus procesos y fechas límite.</p>
+        </div>
+        <button type="button" class="btn btn-outline" data-route="ofertas">Explorar más ofertas</button>
+      </div>
+
+      <div id="applications-list" class="cards-stack"></div>
+    </section>
+
+    <section id="view-perfil" class="view" aria-labelledby="title-perfil">
+      <div class="view-header">
+        <h1 id="title-perfil">Crea tu perfil</h1>
+        <p class="subtitle" id="perfil-step-subtitle">Paso 1 de 3 · Registra tus datos una sola vez, hablando o escribiendo.</p>
+      </div>
+
+      <div class="layout-profile">
+        <div class="panel voice-panel">
+          <h2 class="voice-title" id="voice-prompt-title">Dime tu nombre completo</h2>
+          <button type="button" id="btn-mic" class="mic-circle" aria-label="Haz clic para hablar">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1F3A5F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+              <line x1="12" y1="19" x2="12" y2="22"></line>
+            </svg>
+          </button>
+          <p class="voice-cta" id="voice-status-text">Haz clic para hablar</p>
+
+          <div class="waveform" id="waveform" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+
+          <div class="heard-box">
+            <span class="heard-label">Esto escuché:</span>
+            <p class="heard-value" id="heard-name-text">Ana Torres Quispe</p>
+            <button type="button" id="btn-corregir" class="btn btn-outline btn-sm">Corregir</button>
+          </div>
+        </div>
+
+        <div class="panel data-panel">
+          <div>
+            <h2>Tus datos</h2>
+            <div class="form-stack">
+              <div class="field-group">
+                <label for="profile-name">Nombre</label>
+                <input type="text" id="profile-name" value="Ana Torres Quispe">
+              </div>
+
+              <div class="field-group">
+                <label for="profile-email">Correo (ya registrado)</label>
+                <input type="email" id="profile-email" value="ana.torres@correo.com">
+              </div>
+
+              <p class="helper-note">Usaremos estos datos en todas tus postulaciones. No tendrás que escribirlos otra vez.</p>
+
+              <div class="privacy-note">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F3A5F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <span>Solo las empresas a las que postules verán tus datos.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-actions">
+            <button type="button" id="btn-confirmar-perfil" class="btn btn-accent btn-full">Confirmar y continuar</button>
+            <button type="button" id="btn-prefiero-escribir" class="btn btn-outline btn-full">Prefiero escribir</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="./js/app.js" defer></script>
+</body>
+</html>
